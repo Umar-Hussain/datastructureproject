@@ -1,0 +1,7 @@
+﻿  GameManager.cpp
+  main.cpp
+  Menu.cpp
+  Generating Code...
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\Menu.cpp(30,46): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\Menu.cpp(30,34): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+  DataStructuresProject.vcxproj -> C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\x64\Debug\DataStructuresProject.exe

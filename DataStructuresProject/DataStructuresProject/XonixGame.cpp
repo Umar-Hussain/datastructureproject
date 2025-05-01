@@ -1,0 +1,123 @@
+﻿#include "XonixGame.h"
+#include <ctime>
+
+Enemy::Enemy() {
+    x = y = 300;
+    dx = 4 - rand() % 8;
+    dy = 4 - rand() % 8;
+}
+
+void Enemy::move() {
+    x += dx; if (grid[y / ts][x / ts] == 1) { dx = -dx; x += dx; }
+    y += dy; if (grid[y / ts][x / ts] == 1) { dy = -dy; y += dy; }
+}
+
+XonixGame::XonixGame(sf::RenderWindow& win) : window(win) {
+    srand(static_cast<unsigned>(time(0)));
+
+    t1.loadFromFile("images/tiles.png");
+    t2.loadFromFile("images/gameover.png");
+    t3.loadFromFile("images/enemy.png");
+
+    sTile.setTexture(t1);
+    sGameover.setTexture(t2);
+    sEnemy.setTexture(t3);
+    sGameover.setPosition(100, 100);
+    sEnemy.setOrigin(20, 20);
+
+    for (int i = 0; i < M; i++)
+        for (int j = 0; j < N; j++)
+            grid[i][j] = (i == 0 || j == 0 || i == M - 1 || j == N - 1) ? 1 : 0;
+
+    x = 0; y = 0; dx = 0; dy = 0;
+    timer = 0; delay = 0.07f;
+    Game = true;
+}
+
+void XonixGame::drop(int y, int x) {
+    if (grid[y][x] == 0) grid[y][x] = -1;
+    if (grid[y - 1][x] == 0) drop(y - 1, x);
+    if (grid[y + 1][x] == 0) drop(y + 1, x);
+    if (grid[y][x - 1] == 0) drop(y, x - 1);
+    if (grid[y][x + 1] == 0) drop(y, x + 1);
+}
+
+bool XonixGame::update() {
+    float time = clock.getElapsedTime().asSeconds();
+    clock.restart();
+    timer += time;
+
+    sf::Event e;
+    while (window.pollEvent(e)) {
+        if (e.type == sf::Event::Closed)
+            window.close();
+
+        if (e.type == sf::Event::KeyPressed)
+            if (e.key.code == sf::Keyboard::Escape) {
+                for (int i = 1; i < M - 1; i++)
+                    for (int j = 1; j < N - 1; j++)
+                        grid[i][j] = 0;
+                x = 10; y = 0; Game = true;
+            }
+    }
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) { dx = -1; dy = 0; }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) { dx = 1; dy = 0; }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) { dx = 0; dy = -1; }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) { dx = 0; dy = 1; }
+
+    if (!Game) return false;
+
+    if (timer > delay) {
+        x += dx; y += dy;
+        if (x < 0) x = 0; if (x > N - 1) x = N - 1;
+        if (y < 0) y = 0; if (y > M - 1) y = M - 1;
+        if (grid[y][x] == 2) Game = false;
+        if (grid[y][x] == 0) grid[y][x] = 2;
+        timer = 0;
+    }
+
+    for (int i = 0; i < enemyCount; i++) enemies[i].move();
+
+    if (grid[y][x] == 1) {
+        dx = dy = 0;
+        for (int i = 0; i < enemyCount; i++) drop(enemies[i].y / ts, enemies[i].x / ts);
+        for (int i = 0; i < M; i++)
+            for (int j = 0; j < N; j++)
+                grid[i][j] = (grid[i][j] == -1) ? 0 : 1;
+    }
+
+    for (int i = 0; i < enemyCount; i++)
+        if (grid[enemies[i].y / ts][enemies[i].x / ts] == 2)
+            Game = false;
+
+    return true;
+}
+
+void XonixGame::draw() {
+    window.clear();
+
+    for (int i = 0; i < M; i++)
+        for (int j = 0; j < N; j++) {
+            if (grid[i][j] == 0) continue;
+            if (grid[i][j] == 1) sTile.setTextureRect(sf::IntRect(0, 0, ts, ts));
+            if (grid[i][j] == 2) sTile.setTextureRect(sf::IntRect(54, 0, ts, ts));
+            sTile.setPosition(j * ts, i * ts);
+            window.draw(sTile);
+        }
+
+    sTile.setTextureRect(sf::IntRect(36, 0, ts, ts));
+    sTile.setPosition(x * ts, y * ts);
+    window.draw(sTile);
+
+    sEnemy.rotate(10);
+    for (int i = 0; i < enemyCount; i++) {
+        sEnemy.setPosition(enemies[i].x, enemies[i].y);
+        window.draw(sEnemy);
+    }
+
+    if (!Game)
+        window.draw(sGameover);
+
+    window.display();
+}
