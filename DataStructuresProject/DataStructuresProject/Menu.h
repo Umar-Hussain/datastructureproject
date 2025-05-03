@@ -10,6 +10,6 @@ class Menu
 	Texture menuTexture;
 public:
 	Menu();
-	 void draw(RenderWindow& window) ;
+	void draw(RenderWindow& window) ;
 };
 

@@ -7,15 +7,15 @@ const int ts = 18;
 
 class Enemy {
 public:
-    int x, y, dx, dy;
-    int grid[M][N];
+    int  dx, dy;
+    int x, y;
     Enemy();
-    void move();
+    void move(int grid[M][N]);
 };
 
 class XonixGame {
 private:
-    RenderWindow& window;
+  
     Texture t1, t2, t3;
     Sprite sTile, sGameover, sEnemy;
     int grid[M][N];
@@ -31,7 +31,7 @@ private:
     void drop(int y, int x);
 
 public:
-    XonixGame(sf::RenderWindow& win);
-    bool update();
-    void draw();
+    XonixGame();
+    bool update(RenderWindow &window);
+    void draw(RenderWindow &window);
 };

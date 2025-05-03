@@ -3,7 +3,7 @@
 
 GameManager::GameManager()
     : window(sf::VideoMode(N* ts, M* ts), "Xonix Full Game!"),
-    game(window), gameState("Menu") {
+     gameState("Menu") {
 
     font.loadFromFile("images/Sansation.ttf");
     titleText.setFont(font);
@@ -20,11 +20,32 @@ GameManager::GameManager()
 }
 
 void GameManager::run() {
+   
     while (window.isOpen()) {
+        Event event;
+        while (window.pollEvent(event)) {
+            if (event.type == sf::Event::Closed)
+                window.close();
+           
+        }
+        window.clear();
         if (gameState == "Menu")
         {
             menu.draw(window);
+            if (Keyboard::isKeyPressed(Keyboard::S))
+            {
+            gameState="Game";
+            }
+           
         }
+        else if(gameState=="Game")
+        {
+            game.update(window);
+            game.draw(window);
+        }
+        
+        window.display();
+        
     }
 }
 

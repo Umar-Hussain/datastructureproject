@@ -2,17 +2,35 @@
 #include <ctime>
 
 Enemy::Enemy() {
+    
     x = y = 300;
     dx = 4 - rand() % 8;
     dy = 4 - rand() % 8;
 }
 
-void Enemy::move() {
-    x += dx; if (grid[y / ts][x / ts] == 1) { dx = -dx; x += dx; }
-    y += dy; if (grid[y / ts][x / ts] == 1) { dy = -dy; y += dy; }
+void Enemy::move(int grid[M][N]) {
+    x += dx;
+    if (x < 0 || x >= N * ts || grid[y / ts][x / ts] == 1) {
+        dx = -dx;
+        x += dx;
+    }
+
+    y += dy;
+    if (y < 0 || y >= M * ts || grid[y / ts][x / ts] == 1) {
+        dy = -dy;
+        y += dy;
+    }
+
+    // Clamp values to stay within the screen bounds
+    if (x < 0) x = 0;
+    if (x >= N * ts) x = N * ts - 1;
+    if (y < 0) y = 0;
+    if (y >= M * ts) y = M * ts - 1;
 }
 
-XonixGame::XonixGame(sf::RenderWindow& win) : window(win) {
+
+
+XonixGame::XonixGame()  {
     srand(static_cast<unsigned>(time(0)));
 
     t1.loadFromFile("images/tiles.png");
@@ -42,13 +60,13 @@ void XonixGame::drop(int y, int x) {
     if (grid[y][x + 1] == 0) drop(y, x + 1);
 }
 
-bool XonixGame::update() {
+bool XonixGame::update(RenderWindow &window) {
     float time = clock.getElapsedTime().asSeconds();
     clock.restart();
     timer += time;
 
-    sf::Event e;
-    while (window.pollEvent(e)) {
+   
+   /* while (window.pollEvent(e)) {
         if (e.type == sf::Event::Closed)
             window.close();
 
@@ -59,14 +77,20 @@ bool XonixGame::update() {
                         grid[i][j] = 0;
                 x = 10; y = 0; Game = true;
             }
+    }*/
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape)) {
+        for (int i = 1; i < M - 1; i++)
+            for (int j = 1; j < N - 1; j++)
+                grid[i][j] = 0;
+        x = 10; y = 0; Game = true;
     }
-
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) { dx = -1; dy = 0; }
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) { dx = 1; dy = 0; }
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) { dx = 0; dy = -1; }
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) { dx = 0; dy = 1; }
 
     if (!Game) return false;
+   
 
     if (timer > delay) {
         x += dx; y += dy;
@@ -74,11 +98,18 @@ bool XonixGame::update() {
         if (y < 0) y = 0; if (y > M - 1) y = M - 1;
         if (grid[y][x] == 2) Game = false;
         if (grid[y][x] == 0) grid[y][x] = 2;
+        for (int i = 0; i < enemyCount; i++) enemies[i].move(grid);
         timer = 0;
     }
+    else if (timer > delay / 1.1)
+    {
+        for (int i = 0; i < enemyCount; i++) enemies[i].move(grid);
+    }
 
-    for (int i = 0; i < enemyCount; i++) enemies[i].move();
 
+       
+
+    
     if (grid[y][x] == 1) {
         dx = dy = 0;
         for (int i = 0; i < enemyCount; i++) drop(enemies[i].y / ts, enemies[i].x / ts);
@@ -94,8 +125,8 @@ bool XonixGame::update() {
     return true;
 }
 
-void XonixGame::draw() {
-    window.clear();
+void XonixGame::draw(RenderWindow &window) {
+   
 
     for (int i = 0; i < M; i++)
         for (int j = 0; j < N; j++) {
@@ -119,5 +150,5 @@ void XonixGame::draw() {
     if (!Game)
         window.draw(sGameover);
 
-    window.display();
+    
 }
