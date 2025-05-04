@@ -1,10 +1,16 @@
-﻿  GameManager.cpp
-  XonixGame.cpp
-C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\XonixGame.cpp(136,41): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
-C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\XonixGame.cpp(136,33): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
-C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\XonixGame.cpp(141,33): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
-C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\XonixGame.cpp(141,25): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
-C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\XonixGame.cpp(146,52): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
-C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\XonixGame.cpp(146,38): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
-  Generating Code...
-  DataStructuresProject.vcxproj -> C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\x64\Debug\DataStructuresProject.exe
+﻿  UserManager.cpp
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(46,66): warning C4244: 'argument': conversion from 'int' to 'T', possible loss of data
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(46,66): warning C4244:         with
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(46,66): warning C4244:         [
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(46,66): warning C4244:             T=float
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(46,66): warning C4244:         ]
+  (compiling source file 'UserManager.cpp')
+  
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(46,45): warning C4244: 'argument': conversion from 'int' to 'T', possible loss of data
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(46,45): warning C4244:         with
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(46,45): warning C4244:         [
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(46,45): warning C4244:             T=float
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(46,45): warning C4244:         ]
+  (compiling source file 'UserManager.cpp')
+  
+LINK : fatal error LNK1168: cannot open C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\x64\Debug\DataStructuresProject.exe for writing
