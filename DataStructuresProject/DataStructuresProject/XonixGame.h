@@ -15,7 +15,9 @@ public:
 
 class XonixGame {
 private:
-  
+    Font font;
+    Text scoreText;
+    int scores;
     Texture t1, t2, t3;
     Sprite sTile, sGameover, sEnemy;
     int grid[M][N];

@@ -1,6 +1,7 @@
 ﻿#include "XonixGame.h"
 #include <ctime>
-
+#include<SFML/Graphics.hpp>
+using namespace std;
 Enemy::Enemy() {
     
     x = y = 300;
@@ -32,17 +33,21 @@ void Enemy::move(int grid[M][N]) {
 
 XonixGame::XonixGame()  {
     srand(static_cast<unsigned>(time(0)));
-
+    scores = 0;
     t1.loadFromFile("images/tiles.png");
     t2.loadFromFile("images/gameover.png");
     t3.loadFromFile("images/enemy.png");
-
+    font.loadFromFile("images/Sansation.ttf");
     sTile.setTexture(t1);
     sGameover.setTexture(t2);
     sEnemy.setTexture(t3);
     sGameover.setPosition(100, 100);
     sEnemy.setOrigin(20, 20);
-
+    scoreText.setString("Your Score : "+to_string(scores));
+    scoreText.setFont(font);
+    scoreText.setCharacterSize(20);
+    scoreText.setPosition(50, 10);
+    scoreText.setFillColor(Color::White);
     for (int i = 0; i < M; i++)
         for (int j = 0; j < N; j++)
             grid[i][j] = (i == 0 || j == 0 || i == M - 1 || j == N - 1) ? 1 : 0;
@@ -97,7 +102,11 @@ bool XonixGame::update(RenderWindow &window) {
         if (x < 0) x = 0; if (x > N - 1) x = N - 1;
         if (y < 0) y = 0; if (y > M - 1) y = M - 1;
         if (grid[y][x] == 2) Game = false;
-        if (grid[y][x] == 0) grid[y][x] = 2;
+        if (grid[y][x] == 0)
+        {
+            grid[y][x] = 2;
+            scores++;
+        }
         for (int i = 0; i < enemyCount; i++) enemies[i].move(grid);
         timer = 0;
     }
@@ -149,6 +158,7 @@ void XonixGame::draw(RenderWindow &window) {
 
     if (!Game)
         window.draw(sGameover);
-
+    scoreText.setString("Your Score : " + to_string(scores));;
+    window.draw(scoreText);
     
 }
