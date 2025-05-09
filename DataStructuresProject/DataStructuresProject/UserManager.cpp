@@ -36,7 +36,12 @@ bool UserManager::loginUser(const std::string& username, const std::string& pass
         stringstream ss(line);
         ss >> user >> pass;
         cout << user << "  " << pass << endl;
-        if (user == username) return pass == password;
+        
+        if (user == username&&password==pass)
+        {
+            name = username;
+            return true;
+        }
 
     }
     return false;
@@ -45,6 +50,7 @@ bool UserManager::registerUser(User& user) {
     if (usernameExists(user.getUsername())) return false;
     ofstream file(filename, std::ios::app);
     file << user.getInfo() << "\n";
+    name = user.getUsername();
     return true;
 }
 string UserManager::getCurrentTimestamp() {
@@ -62,7 +68,11 @@ bool UserManager::usernameExists(const string& username) {
     while (getline(file, line)) {
         stringstream ss(line);
         ss >> user;
-        if (user == username) return true;
+        if (user == username)
+        {
+            name = user;
+            return true;
+        }
     }
     return false;
 }

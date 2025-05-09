@@ -1,8 +1,38 @@
-﻿  XonixGame.cpp
-C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\XonixGame.cpp(145,41): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
-C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\XonixGame.cpp(145,33): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
-C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\XonixGame.cpp(150,33): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
-C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\XonixGame.cpp(150,25): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
-C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\XonixGame.cpp(155,52): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
-C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\XonixGame.cpp(155,38): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+﻿  GameManager.cpp
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(52,66): warning C4244: 'argument': conversion from 'int' to 'T', possible loss of data
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(52,66): warning C4244:         with
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(52,66): warning C4244:         [
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(52,66): warning C4244:             T=float
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(52,66): warning C4244:         ]
+  (compiling source file 'GameManager.cpp')
+  
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(52,45): warning C4244: 'argument': conversion from 'int' to 'T', possible loss of data
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(52,45): warning C4244:         with
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(52,45): warning C4244:         [
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(52,45): warning C4244:             T=float
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(52,45): warning C4244:         ]
+  (compiling source file 'GameManager.cpp')
+  
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\LeaderBoard.h(150,37): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+  (compiling source file 'GameManager.cpp')
+  
+  main.cpp
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(52,66): warning C4244: 'argument': conversion from 'int' to 'T', possible loss of data
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(52,66): warning C4244:         with
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(52,66): warning C4244:         [
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(52,66): warning C4244:             T=float
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(52,66): warning C4244:         ]
+  (compiling source file 'main.cpp')
+  
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(52,45): warning C4244: 'argument': conversion from 'int' to 'T', possible loss of data
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(52,45): warning C4244:         with
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(52,45): warning C4244:         [
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(52,45): warning C4244:             T=float
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(52,45): warning C4244:         ]
+  (compiling source file 'main.cpp')
+  
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\LeaderBoard.h(150,37): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+  (compiling source file 'main.cpp')
+  
+  Generating Code...
   DataStructuresProject.vcxproj -> C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\x64\Debug\DataStructuresProject.exe

@@ -1,4 +1,6 @@
 #pragma once
+#include<string>
+using namespace std;
 #include <SFML/Graphics.hpp>
 using namespace sf;
 const int M = 25;
@@ -34,6 +36,7 @@ private:
 
 public:
     XonixGame();
-    bool update(RenderWindow &window);
+    bool update(RenderWindow &window, string &gameState);
     void draw(RenderWindow &window);
+    int getScores();
 };

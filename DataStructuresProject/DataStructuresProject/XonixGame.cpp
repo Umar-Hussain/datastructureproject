@@ -1,6 +1,7 @@
 ﻿#include "XonixGame.h"
 #include <ctime>
-#include<SFML/Graphics.hpp>
+#include<SFML/Graphics.hpp>#include<iostream>
+#include<string>
 using namespace std;
 Enemy::Enemy() {
     
@@ -65,7 +66,7 @@ void XonixGame::drop(int y, int x) {
     if (grid[y][x + 1] == 0) drop(y, x + 1);
 }
 
-bool XonixGame::update(RenderWindow &window) {
+bool XonixGame::update(RenderWindow &window, string &gameState) {
     float time = clock.getElapsedTime().asSeconds();
     clock.restart();
     timer += time;
@@ -83,7 +84,7 @@ bool XonixGame::update(RenderWindow &window) {
                 x = 10; y = 0; Game = true;
             }
     }*/
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape)) {
+    if (Keyboard::isKeyPressed(sf::Keyboard::Escape)) {
         for (int i = 1; i < M - 1; i++)
             for (int j = 1; j < N - 1; j++)
                 grid[i][j] = 0;
@@ -129,7 +130,11 @@ bool XonixGame::update(RenderWindow &window) {
 
     for (int i = 0; i < enemyCount; i++)
         if (grid[enemies[i].y / ts][enemies[i].x / ts] == 2)
+        {
+
             Game = false;
+            gameState = "GameOver";
+        }
 
     return true;
 }
@@ -161,4 +166,9 @@ void XonixGame::draw(RenderWindow &window) {
     scoreText.setString("Your Score : " + to_string(scores));;
     window.draw(scoreText);
     
+}
+int XonixGame:: getScores()
+{
+
+    return scores;
 }

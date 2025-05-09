@@ -6,10 +6,12 @@
 #include"User.h"
 using namespace sf;
 #include<sstream>
+
 using namespace std;
 class UserManager
 {
-
+    string name;
+    
     bool loginSuccess;
     string activeBox;
     Font font;
@@ -36,6 +38,10 @@ public:
     bool registerUser(User& user);
 
     bool loginUser(const string& username, const string& password);
+    string getUsername()
+    {
+        return name;
+    }
 
     string getTimestamp();
 
