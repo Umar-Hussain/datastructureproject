@@ -16,6 +16,14 @@ C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\D
 C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\LeaderBoard.h(150,37): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
   (compiling source file 'GameManager.cpp')
   
+  XonixGame.cpp
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\XonixGame.cpp(3,9): warning C4067: unexpected tokens following preprocessor directive - expected a newline
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\XonixGame.cpp(180,41): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\XonixGame.cpp(180,33): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\XonixGame.cpp(185,33): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\XonixGame.cpp(185,25): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\XonixGame.cpp(190,52): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\XonixGame.cpp(190,38): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
   main.cpp
 C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(52,66): warning C4244: 'argument': conversion from 'int' to 'T', possible loss of data
 C:\Users\Umar Hussain\Documents\Git\datastructureproject\DataStructuresProject\DataStructuresProject\UserManager.h(52,66): warning C4244:         with

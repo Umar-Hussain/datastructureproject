@@ -124,7 +124,8 @@ void GameManager::run() {
             if (textBounds.contains(static_cast<float>(xPos), static_cast<float>(yPos))) {
                 if (Mouse::isButtonPressed(Mouse::Right)) {
                     gameState = "Game";
-                  
+                    XonixGame g;
+                    game = g;
 
                 }
                 gameOver.Restarttext.setFillColor(sf::Color::Red);

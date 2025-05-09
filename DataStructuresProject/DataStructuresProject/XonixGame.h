@@ -35,7 +35,8 @@ private:
     void drop(int y, int x);
 
 public:
-    XonixGame();
+    XonixGame ();
+    void operator= (XonixGame& x);
     bool update(RenderWindow &window, string &gameState);
     void draw(RenderWindow &window);
     int getScores();

@@ -58,6 +58,36 @@ XonixGame::XonixGame()  {
     Game = true;
 }
 
+void XonixGame:: operator=(XonixGame &x) {
+    srand(static_cast<unsigned>(time(0)));
+    scores = 0;
+    t1.loadFromFile("images/tiles.png");
+    t2.loadFromFile("images/gameover.png");
+    t3.loadFromFile("images/enemy.png");
+    font.loadFromFile("images/Sansation.ttf");
+    sTile.setTexture(t1);
+    sGameover.setTexture(t2);
+    sEnemy.setTexture(t3);
+    sGameover.setPosition(100, 100);
+    sEnemy.setOrigin(20, 20);
+    scoreText.setString("Your Score : " + to_string(scores));
+    scoreText.setFont(font);
+    scoreText.setCharacterSize(20);
+    scoreText.setPosition(50, 10);
+    scoreText.setFillColor(Color::White);
+    for (int i = 0; i < M; i++)
+        for (int j = 0; j < N; j++)
+            grid[i][j] = (i == 0 || j == 0 || i == M - 1 || j == N - 1) ? 1 : 0;
+
+    this->x = 0; y = 0; dx = 0; dy = 0;
+    timer = 0; delay = 0.07f;
+    Game = true;
+}
+
+
+//Copy contructer
+
+
 void XonixGame::drop(int y, int x) {
     if (grid[y][x] == 0) grid[y][x] = -1;
     if (grid[y - 1][x] == 0) drop(y - 1, x);
@@ -66,7 +96,7 @@ void XonixGame::drop(int y, int x) {
     if (grid[y][x + 1] == 0) drop(y, x + 1);
 }
 
-bool XonixGame::update(RenderWindow &window, string &gameState) {
+bool XonixGame::update(RenderWindow& window, string& gameState){
     float time = clock.getElapsedTime().asSeconds();
     clock.restart();
     timer += time;
