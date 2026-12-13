@@ -20,6 +20,18 @@ GameManager::GameManager()
     startText.setPosition(100, 200);
 }
 
+// Start a fresh round: new board, and allow the next score to be saved.
+static void startNewGame(XonixGame& game) {
+    XonixGame fresh;
+    game = fresh;
+    isSaved = false;
+    gameState = "Game";
+}
+
+static bool clicked() {
+    return Mouse::isButtonPressed(Mouse::Left) || Mouse::isButtonPressed(Mouse::Right);
+}
+
 void GameManager::run() {
    
     while (window.isOpen()) {
@@ -58,8 +70,8 @@ void GameManager::run() {
             int yPos = Mouse::getPosition(window).y;
             FloatRect textBounds = menu.starttext.getGlobalBounds();
             if (textBounds.contains(static_cast<float>(xPos), static_cast<float>(yPos))) {
-                if (Mouse::isButtonPressed(Mouse::Right))
-                    gameState = "Game";
+                if (clicked())
+                    startNewGame(game);
 
                 menu.starttext.setFillColor(sf::Color::Red);
             }
@@ -73,7 +85,7 @@ void GameManager::run() {
             yPos = Mouse::getPosition(window).y;
             textBounds = menu.highText.getGlobalBounds();
             if (textBounds.contains(static_cast<float>(xPos), static_cast<float>(yPos))) {
-                if (Mouse::isButtonPressed(Mouse::Right))
+                if (clicked())
                     gameState = "HighScores";
 
                 menu.highText.setFillColor(Color::Red);
@@ -85,14 +97,7 @@ void GameManager::run() {
             menu.draw(window);
             if (Keyboard::isKeyPressed(Keyboard::S))
             {
-
-                gameState = "Game";
-            }
-        
-            menu.draw(window);
-            if (Keyboard::isKeyPressed(Keyboard::S))
-            {
-            gameState="Game";
+                startNewGame(game);
             }
            
         }
@@ -122,11 +127,8 @@ void GameManager::run() {
             int yPos = Mouse::getPosition(window).y;
             FloatRect textBounds = gameOver.Restarttext.getGlobalBounds();
             if (textBounds.contains(static_cast<float>(xPos), static_cast<float>(yPos))) {
-                if (Mouse::isButtonPressed(Mouse::Right)) {
-                    gameState = "Game";
-                    XonixGame g;
-                    game = g;
-
+                if (clicked()) {
+                    startNewGame(game);
                 }
                 gameOver.Restarttext.setFillColor(sf::Color::Red);
             }
@@ -138,9 +140,8 @@ void GameManager::run() {
             int y = Mouse::getPosition(window).y;
             textBounds = gameOver.mainText.getGlobalBounds();
             if (textBounds.contains(static_cast<float>(x), static_cast<float>(y))) {
-                if (Mouse::isButtonPressed(Mouse::Right)) {
+                if (clicked()) {
                     gameState = "Menu";
-
                 }
                 gameOver.mainText.setFillColor(sf::Color::Red);
             }

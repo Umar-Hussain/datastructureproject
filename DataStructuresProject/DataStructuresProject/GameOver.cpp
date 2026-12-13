@@ -18,7 +18,7 @@ GameOver::GameOver()
 
 
 
-	gameOverTexture.loadFromFile("empty.png");
+	gameOverTexture.loadFromFile("Empty.png");
 	gameOverSprite.setTexture(gameOverTexture);
 	gameOverSprite.setScale(pixels / 128.0, pixels / 128.0);
 }

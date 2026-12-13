@@ -54,12 +54,11 @@ bool UserManager::registerUser(User& user) {
     return true;
 }
 string UserManager::getCurrentTimestamp() {
+    // Portable replacement for the MSVC-only ctime_s
     time_t now = time(nullptr);
-    char buffer[26];
-    ctime_s(buffer, sizeof(buffer), &now);
-    std::string ts(buffer);
-    ts.pop_back();
-    return ts;
+    char buffer[32];
+    strftime(buffer, sizeof(buffer), "%a %b %d %H:%M:%S %Y", localtime(&now));
+    return std::string(buffer);
 }
 
 bool UserManager::usernameExists(const string& username) {
