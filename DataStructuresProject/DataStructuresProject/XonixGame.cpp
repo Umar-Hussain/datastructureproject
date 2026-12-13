@@ -1,6 +1,7 @@
 ﻿#include "XonixGame.h"
 #include <ctime>
-#include<SFML/Graphics.hpp>#include<iostream>
+#include<SFML/Graphics.hpp>
+#include<iostream>
 #include<string>
 using namespace std;
 Enemy::Enemy() {

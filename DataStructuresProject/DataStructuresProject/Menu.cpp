@@ -18,7 +18,7 @@ Menu::Menu()
 	highText.setCharacterSize(50);
 	highText.setFillColor(Color::White);
 	highText.setPosition(220, 250);
-	menuTexture.loadFromFile("empty.png");
+	menuTexture.loadFromFile("Empty.png");
 	menuSprite.setTexture(menuTexture);
 
 	menuSprite.setScale(pixels / 128.0, pixels / 128.0);;
