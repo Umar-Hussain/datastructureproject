@@ -1,1 +1,14 @@
-/DataStructuresProject/.vs
+# Visual Studio
+.vs/
+x64/
+Debug/
+Release/
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.tlog
+*.user
+
+# CMake
+build/
